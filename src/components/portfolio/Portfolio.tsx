@@ -5,7 +5,7 @@ import {
   ArrowUp, Github, Linkedin, Mail, Download, Code2, Cloud,
   Wrench, Layers, Cpu, Sparkles, Building2, HeartPulse, Banknote, ShoppingCart,
   Award, MapPin, Phone, Menu, X, ArrowRight, Briefcase, GraduationCap, Trophy,
-  Sun, Moon,
+  Sun, Moon, Quote,
 } from "lucide-react";
 
 /* ---------- Data ---------- */
@@ -15,6 +15,7 @@ const NAV = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "recommendations", label: "Recommendations" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -192,6 +193,27 @@ const HONORS = [
 
 const CERT_CATEGORIES = ["All", "Cloud & AI", "Generative AI", "Programming", "Foundations"] as const;
 
+const RECOMMENDATIONS = [
+  {
+    name: "Ammu Anna Thomas",
+    title: "Enterprise Risk Management — L&T Technology Services",
+    relation: "AMMU ANNA was Nithish's client",
+    date: "July 5, 2024",
+    initials: "AT",
+    quote:
+      "I had the pleasure of working with Nithish for the past two years, during which he excelled as a full stack developer. His dedication and problem-solving skills were instrumental in the success of our project — Material Schedule Tracker. He consistently demonstrated patience and perseverance, often tackling complex issues with a calm and methodical approach. His ability to deliver assignments on time with high quality was impressive. Beyond his technical skills, Nithish is a dedicated professional who is always willing to go the extra mile to ensure project success. Highly recommend Nithish for any future endeavours. His technical expertise, combined with his outstanding work ethic, makes him a valuable asset to any team.",
+  },
+  {
+    name: "Mageshwar J",
+    title: "Pushing UX Boundaries Across Industries | Elevating User Experiences Through Data-Driven Innovation",
+    relation: "Mageshwar worked with Nithish but at a different company",
+    date: "October 16, 2023",
+    initials: "MJ",
+    quote:
+      "Nithish is a highly skilled full stack developer who has the ability to turn design outputs into high-quality webpages and web applications quickly and efficiently. A great team member to work with.",
+  },
+];
+
 /* ---------- Utilities ---------- */
 
 function useTypewriter(words: string[], speed = 90, pause = 1400) {
@@ -303,7 +325,7 @@ function Nav() {
           }`}
         >
           <a href="#top" className="flex items-center gap-2 font-display text-base font-semibold">
-            <span className="grid h-8 w-8 place-items-center rounded-lg gradient-bg glow text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-lg gradient-bg glow text-primary-foreground font-display font-bold">
               NK
             </span>
             <span className="hidden sm:inline">Nithish Kumar</span>
@@ -322,7 +344,7 @@ function Nav() {
             <a
               href="/nithish-kumar-resume.pdf"
               download
-              className="ml-2 inline-flex items-center gap-2 rounded-full gradient-bg px-4 py-2 text-sm font-medium text-white shadow-lg shadow-primary/20 transition hover:opacity-90"
+              className="ml-2 inline-flex items-center gap-2 rounded-full gradient-bg px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-90"
             >
               <Download className="h-4 w-4" /> Resume
             </a>
@@ -357,7 +379,7 @@ function Nav() {
             <a
               href="/nithish-kumar-resume.pdf"
               download
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg gradient-bg px-4 py-2 text-sm font-medium text-white"
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg gradient-bg px-4 py-2 text-sm font-semibold text-primary-foreground"
             >
               <Download className="h-4 w-4" /> Resume
             </a>
@@ -408,7 +430,8 @@ function Hero() {
     <section id="top" className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
       <div className="absolute inset-0 grid-bg opacity-30" />
       <Particles />
-      <div className="absolute -top-32 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,0.35),transparent)] blur-2xl" />
+      <div className="absolute -top-32 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(212,175,55,0.22),transparent)] blur-3xl" />
+      <div className="absolute top-40 right-[10%] h-[20rem] w-[20rem] rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.10),transparent)] blur-3xl" />
       <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground">
@@ -442,13 +465,13 @@ function Hero() {
             <a
               href="/nithish-kumar-resume.pdf"
               download
-              className="inline-flex items-center gap-2 rounded-full gradient-bg px-5 py-3 text-sm font-medium text-white shadow-lg shadow-primary/30 transition hover:scale-[1.02] hover:shadow-xl"
+              className="inline-flex items-center gap-2 rounded-xl gradient-bg px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition hover:scale-[1.02] hover:shadow-xl"
             >
               <Download className="h-4 w-4" /> Download Resume
             </a>
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full glass px-5 py-3 text-sm font-medium transition hover:bg-surface-2"
+              className="inline-flex items-center gap-2 rounded-xl glass px-6 py-3 text-sm font-semibold transition hover:bg-surface-2"
             >
               View Projects <ArrowRight className="h-4 w-4" />
             </a>
@@ -530,7 +553,7 @@ function About() {
           <Reveal delay={0.1}>
             <div className="glass flex h-full flex-col gap-4 rounded-2xl p-6">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl gradient-bg text-white">
+                <span className="grid h-10 w-10 place-items-center rounded-xl gradient-bg text-primary-foreground">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div>
@@ -613,8 +636,8 @@ function Domains() {
           {DOMAINS.map((d, i) => (
             <Reveal key={d.title} delay={i * 0.08}>
               <div className="group glass relative h-full overflow-hidden rounded-2xl p-6 transition hover:-translate-y-1 hover:border-hairline">
-                <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,0.3),transparent)] opacity-0 transition group-hover:opacity-100" />
-                <span className="grid h-12 w-12 place-items-center rounded-xl gradient-bg text-white shadow-lg shadow-primary/20">
+                <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(closest-side,rgba(212,175,55,0.22),transparent)] opacity-0 transition group-hover:opacity-100" />
+                <span className="grid h-12 w-12 place-items-center rounded-xl gradient-bg text-primary-foreground shadow-lg shadow-primary/25">
                   <d.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold">{d.title}</h3>
@@ -719,7 +742,7 @@ function Stack() {
             <Reveal key={g.title} delay={i * 0.05}>
               <div className="glass h-full rounded-2xl p-6">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl gradient-bg text-white">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl gradient-bg text-primary-foreground">
                     <g.icon className="h-5 w-5" />
                   </span>
                   <h3 className="font-semibold">{g.title}</h3>
@@ -787,7 +810,7 @@ function Certifications() {
             <div className="group relative h-full overflow-hidden rounded-2xl border border-hairline bg-surface-1 p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:bg-surface-2">
               <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl opacity-0 transition group-hover:opacity-100" />
               <div className="flex items-start justify-between gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl gradient-bg text-white shadow-lg shadow-primary/20">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl gradient-bg text-primary-foreground shadow-lg shadow-primary/25">
                   <Award className="h-5 w-5" />
                 </span>
                 <span className="rounded-full border border-hairline bg-surface-1 px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -824,6 +847,49 @@ function Certifications() {
 }
 
 function Contact() {
+  return ContactImpl();
+}
+
+function Recommendations() {
+  return (
+    <section id="recommendations" className="relative py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader
+          kicker="Recommendations"
+          title="What colleagues say"
+          sub="A few words from people I've had the privilege of building alongside."
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {RECOMMENDATIONS.map((r, i) => (
+            <Reveal key={r.name} delay={i * 0.08}>
+              <figure className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface-1 p-7 transition hover:-translate-y-1 hover:border-primary/40 hover:bg-surface-2">
+                <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl opacity-0 transition group-hover:opacity-100" />
+                <Quote className="h-8 w-8 text-primary/60" />
+                <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+                  <span className="text-foreground/90">{r.quote}</span>
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-4 border-t border-hairline pt-5">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full gradient-bg text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25">
+                    {r.initials}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-foreground">{r.name}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.title}</p>
+                    <p className="mt-1 text-[11px] uppercase tracking-wider text-primary/70">
+                      {r.date} · {r.relation}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactImpl() {
   return (
     <section id="contact" className="py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -965,6 +1031,7 @@ export default function Portfolio() {
         <Experience />
         <Projects />
         <Stack />
+        <Recommendations />
         <Contact />
       </main>
       <Footer />
